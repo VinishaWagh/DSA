@@ -1,0 +1,5 @@
+# Compiled Java class files
+*.class
+
+# VS Code Code Runner temp files
+tempCodeRunnerFile*
