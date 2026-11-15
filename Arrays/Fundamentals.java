@@ -1,3 +1,4 @@
+import java.util.*;
 public class Fundamentals{
     public static int linearSearch(int nums[], int target) {
 		//Your code goes here
