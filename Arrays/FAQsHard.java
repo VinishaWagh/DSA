@@ -174,24 +174,37 @@ public class FAQsHard{
     }
     public static void merge(int[] nums1, int m, int[] nums2, int n) {   
         //Naive Solution               
-        int i = 0, j = 0;       
-        int len = m;                                                                                          
-        while(i < len && j < n){
-            if(nums2[j] < nums1[i]){
-                for(int k = len; k > i; k--){
-                    nums1[k] = nums1[k-1];
-                }
-                nums1[i] = nums2[j];
-                len++;
-                j++;
+        // int i = 0, j = 0;       
+        // int len = m;                                                                                          
+        // while(i < len && j < n){
+        //     if(nums2[j] < nums1[i]){
+        //         for(int k = len; k > i; k--){
+        //             nums1[k] = nums1[k-1];
+        //         }
+        //         nums1[i] = nums2[j];
+        //         len++;
+        //         j++;
+        //     }
+        //     i++;
+        // }
+        // while(j < n){
+        //     nums1[len] = nums2[j];
+        //     len++;
+        //     j++;
+        // }  
+        
+        // // Three Pointer Approach               
+        int i = m-1, j = n-1, k = m+n-1;
+        while(i >= 0 && j >= 0){
+            if(nums1[i] > nums2[j]){
+                nums1[k--] = nums1[i--];
             }
-            i++;
+            else{
+                nums1[k--] = nums2[j--];
+            }
         }
-            while(j < n){
-                nums1[len] = nums2[j];
-                len++;
-                j++;
-            }
+        
+
     }
     public static void main(String args[]){
         // int nums[] = {5, 4, 4, 3, 3};
@@ -204,9 +217,9 @@ public class FAQsHard{
         // System.out.println(numberOfInversions(nums));
         // System.out.println(reversePairs(nums));
         // System.out.println(maxProduct(nums));
-        int nums1[] = {1, 3, 5, 0, 0, 0, 0};     
-        int nums2[] ={2, 4, 6, 7};
-        merge(nums1, 3, nums2, 4);
+        int nums1[] = {-5, -2, 4, 5, 0, 0, 0};     
+        int nums2[] ={-3, 1, 8};
+        merge(nums1, 4, nums2, 3);
         for(int num : nums1){
             System.out.print(num + " ");
         }
