@@ -134,14 +134,122 @@ public class FAQs {
         }
         return 0;
     }
+    public static double countGasStations(int arr[], double dist){
+        int count = 0;
+        for(int i = 1; i < arr.length-1; i++){
+            int numberInBetween = (int) ((arr[i]-arr[i-1])/dist);
+            if(arr[i+1]-arr[i] == numberInBetween*dist){
+                count += numberInBetween-1;
+            }
+            else{
+                count += numberInBetween;
+            }
+        }
+        return count;
+    }
+    public static double minimiseMaxDistance(int[] arr, int k) {
+        //Brute Force
+        // int n = arr.length;
+        // int howMany[] = new int[n-1];
+        // int maxInd = -1;
+        // for(int i = 1; i <= k; i++){
+        //     double maxSection = -1;
+        //     for(int j = 0; j < n-1; j++){
+        //         double diff = (arr[j+1] - arr[j]);
+        //         double sectionLength = diff/(howMany[j]+1);
+        //         if(sectionLength > maxSection){
+        //             maxSection = sectionLength;
+        //             maxInd = j;
+        //         }
+        //     }
+        //     howMany[maxInd]++;
+        // }
+        // double maxAns = -1;
+        // for(int i = 0; i < n-1; i++){
+        //     double diff = arr[i+1]-arr[i];
+        //     double sectionLength = diff/(howMany[i]+1);
+        //     maxAns = Math.max(maxAns, sectionLength);
+        // }
+        // return maxAns;
+
+        //Priority Queue Approach
+        // int n = arr.length;
+        // int howMany[] = new int[n-1];
+        // PriorityQueue<double[]> pq = new PriorityQueue<>((a, b) -> Double.compare(b[0], a[0]));
+        // for(int i = 0; i < n-1; i++){
+        //     double diff = arr[i+1]-arr[i];
+        //     pq.add(new double[]{diff, i});
+        // }
+        // for(int i = 1; i <= k; i++){
+        //     int maxInd = (int)pq.peek()[1];
+        //     howMany[maxInd]++;
+        //     double newSection = pq.poll()[0]/(howMany[maxInd]+1);
+        //     pq.add(new double[]{newSection, maxInd});
+        // }
+        // return pq.poll()[0];
+
+
+        //Binary Search 
+        int maxi = 0;
+        for(int i = 1; i < arr.length-1; i++){
+            maxi = Math.max(maxi, arr[i+1]-arr[i]);
+        }
+        double low = 0, high = maxi;
+        while(low <= high){
+            double mid = low + (high-low)/2.0;
+            double val = countGasStations(arr, mid);
+            if(val >= k){
+                low = mid + 1;
+            }
+            else{
+                high = mid - 1;
+                
+            }
+        }
+        return high;
+    }
+    public static int  findK(int nums[], int mid){
+        int total = 0;
+        int count = 1;
+        for(int i = 0; i < nums.length; i++){
+            if(total + nums[i] <= mid){
+                total += nums[i];
+            }
+            else{
+                count++;
+                total = nums[i];
+            }
+        }
+        return count;
+    }
+    public static int largestSubarraySumMinimized(int[] a, int k) {
+        int low = 0 , high = 0;
+        for(int num : a){
+            low = Math.max(num, low);
+            high += num;
+        }
+        while(low <= high){
+            int mid = low + (high-low)/2;
+            int getK = findK(a, mid);
+            if(getK > k){
+                low = mid + 1;
+            }
+            else{
+                high = mid - 1;
+            }
+        }
+        return low;
+    }
     public static void main(String args[]){
-        int n = 6, k = 5;
-        int nums[] = {0, 3, 4, 7, 10, 9};
-        int arr1[] = {2, 3, 6, 7, 9}, arr2[] = {1, 4, 8, 10};
+        int n = 6, k = 3;
+        int nums[] = {1, 2, 3, 4, 5};
+        int arr1[] = {2, 3, 6, 7, 9}, arr2[] = {1, 2, 3, 4, 5, 6 ,7, 8, 9, 10};
         // System.out.println(aggressiveCows(nums, k));
         // System.out.println(aggressiveCows(nums, k));
         // System.out.println(findPeakElement(nums));
         // System.out.println(median(arr1, arr2));
-        System.out.println(kthElement(arr1, arr2, k));
+        // System.out.println(kthElement(arr1, arr2, k));
+        // System.out.println(minimiseMaxDistance(arr2, k));
+        System.out.println(largestSubarraySumMinimized(nums, k));
     }
 }
