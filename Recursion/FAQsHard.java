@@ -291,6 +291,40 @@ public class FAQsHard {
 
     // -----------------------Sudoku Problem ends here-------------
 
+    // -----------------------Expression Add Operations starts here-------------
+
+    public static List<String> addOperators(String num, int target) {
+        List<String> list = new ArrayList<>();
+        backtrack(0, num, target, new String(""), 0, 0, list);
+        return list;
+    }
+    public static void backtrack(int idx, String num, int target, String ans, int eval, int residual, List<String> list){
+        if(idx == num.length()){
+            if(eval == target){
+                list.add(ans);
+                return;
+            }
+        }
+        String s = "";
+        int n = 0; 
+        for(int i = idx; i < num.length(); i++){
+            if(i > idx && num.charAt(idx) == '0') return;
+            s += num.charAt(i)-'0';
+            n = n*10 + (num.charAt(i) - '0');
+            if(idx == 0){
+                backtrack(i+1, num, target, ans + s, n, n, list);
+            }
+            else{
+                backtrack(i+1, num, target, ans + "+" + s, eval + n, n, list);
+                backtrack(i+1, num, target, ans + "-" + s, eval - n, -n, list);
+                backtrack(i+1, num, target, ans + "*" + s, eval-residual + (residual*n), residual*n, list);
+            }
+        }
+        return;
+    }
+
+    // -----------------------Expression Add Operations ends here-------------
+
     public static void main(String args[]) {
         // String s = "aabaa";
         // List<List<String>> result = partition(s);
@@ -313,17 +347,23 @@ public class FAQsHard {
         // int edges[][] = { {0, 1} , {1, 2} , {2, 3} , {3, 0} , {0, 2} };
         // System.out.println(graphColoring(edges, M, N));
 
-        char[][] board = {
-                { '5', '3', '.', '.', '7', '.', '.', '.', '.' },
-                { '6', '.', '.', '1', '9', '5', '.', '.', '.' },
-                { '.', '9', '8', '.', '.', '.', '.', '6', '.' },
-                { '8', '.', '.', '.', '6', '.', '.', '.', '3' },
-                { '4', '.', '.', '8', '.', '3', '.', '.', '1' },
-                { '7', '.', '.', '.', '2', '.', '.', '.', '6' },
-                { '.', '6', '.', '.', '.', '.', '2', '8', '.' },
-                { '.', '.', '.', '4', '1', '9', '.', '.', '5' },
-                { '.', '.', '.', '.', '8', '.', '.', '7', '9' }
-        };
-        solveSudoku(board);
+        // char[][] board = {
+        //         { '5', '3', '.', '.', '7', '.', '.', '.', '.' },
+        //         { '6', '.', '.', '1', '9', '5', '.', '.', '.' },
+        //         { '.', '9', '8', '.', '.', '.', '.', '6', '.' },
+        //         { '8', '.', '.', '.', '6', '.', '.', '.', '3' },
+        //         { '4', '.', '.', '8', '.', '3', '.', '.', '1' },
+        //         { '7', '.', '.', '.', '2', '.', '.', '.', '6' },
+        //         { '.', '6', '.', '.', '.', '.', '2', '8', '.' },
+        //         { '.', '.', '.', '4', '1', '9', '.', '.', '5' },
+        //         { '.', '.', '.', '.', '8', '.', '.', '7', '9' }
+        // };
+        // solveSudoku(board);
+
+
+        String num = "123";
+        int target = 6;
+        List<String> list = addOperators(num, target);
+        System.out.println(list);
     }
 }
