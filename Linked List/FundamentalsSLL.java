@@ -1,6 +1,4 @@
 import java.util.*;
-
-import org.w3c.dom.Node;
 class ListNode{
     public int data;
     public ListNode next;
@@ -8,7 +6,7 @@ class ListNode{
     ListNode(int x) { data = x; next = null; }
     ListNode(int x, ListNode next) { data = x; this.next = next; }
 }
-public class Fundamentals {
+public class FundamentalsSLL {
 
     public static List<Integer> LLTraversal(ListNode head) {
         List<Integer> list = new ArrayList<>();
