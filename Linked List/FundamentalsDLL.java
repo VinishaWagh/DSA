@@ -182,6 +182,29 @@ public class FundamentalsDLL {
         return head;
     }
 
+    public static ListNode insertBeforeKthPosition(ListNode head, int X, int K) {
+        ListNode newNode = new ListNode(X);
+        if(head == null) return newNode;
+
+        if(K == 1){
+            newNode.next = head;
+            head.prev = newNode;
+            head = newNode;
+            return head;
+        }
+
+        ListNode temp = head;
+        while(temp.next != null && K > 1){
+            temp = temp.next;
+            K--;
+        }
+        newNode.prev = temp.prev;
+        temp.prev.next = newNode;
+        newNode.next = temp;
+        temp.prev = newNode;
+        return head;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -228,8 +251,11 @@ public class FundamentalsDLL {
         // ListNode node = insertBeforeHead(head, 2);
         // printList(node);
 
+        // ListNode node = insertBeforeTail(head, 2);
+        // printList(node);
+
         printList(head);
-        ListNode node = insertBeforeTail(head, 2);
+        ListNode node = insertBeforeKthPosition(head, 2, 5);
         printList(node);
 
 
