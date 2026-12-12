@@ -81,14 +81,6 @@ public class FundamentalsDLL {
         return head;
     }
 
-    public static void printList(ListNode head) {
-        ListNode current = head;
-        while (current != null) {
-            System.out.print(current.data + " -> ");
-            current = current.next;
-        }
-        System.out.println("null");
-    }
     public static ListNode arrayToDoublyLinkedList(List<Integer> arr) {
         if(arr.size() == 1) return new ListNode(arr.get(0));
         if(arr.size() == 0) return null;
@@ -166,6 +158,38 @@ public class FundamentalsDLL {
         return head;
 
     } 
+
+    public static ListNode insertBeforeTail(ListNode head, int X) {
+        if(head == null) return new ListNode(X);
+        ListNode newNode = new ListNode(X);
+        if(head.next == null){
+            newNode.next = head;
+            head.prev = newNode;
+            head = newNode;
+            return head;
+        }
+        
+        ListNode temp = head;
+        while(temp.next != null){
+            temp = temp.next;
+        }
+        
+        newNode.prev = temp.prev;
+        temp.prev.next = newNode;
+        newNode.next = temp;
+        temp.prev = newNode;
+
+        return head;
+    }
+
+    public static void printList(ListNode head) {
+        ListNode current = head;
+        while (current != null) {
+            System.out.print(current.data + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }
     public static void main(String args[]) {
         ListNode head = new ListNode(5);
 
@@ -201,7 +225,11 @@ public class FundamentalsDLL {
         // deleteGivenNode(node);
         // printList(head);
 
-        ListNode node = insertBeforeHead(head, 2);
+        // ListNode node = insertBeforeHead(head, 2);
+        // printList(node);
+
+        printList(head);
+        ListNode node = insertBeforeTail(head, 2);
         printList(node);
 
 
