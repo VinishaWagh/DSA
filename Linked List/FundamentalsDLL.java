@@ -213,7 +213,14 @@ public class FundamentalsDLL {
         node.prev = newNode;
         return;
     }
-
+    
+    public static ListNode deleteHead(ListNode head) {
+        if(head == null || head.next == null) return null;
+        ListNode temp = head;
+        head = temp.next;
+        head.prev = null;
+        return head;
+    }
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -266,10 +273,12 @@ public class FundamentalsDLL {
         // ListNode node = insertBeforeKthPosition(head, 2, 5);
         // printList(node);
 
-        ListNode node = head.next.next;
-        insertBeforeGivenNode(node, 5);
-        printList(head);
+        // ListNode node = head.next.next;
+        // insertBeforeGivenNode(node, 5);
+        // printList(head);
 
+        ListNode node = deleteHead(head);
+        printList(node);
 
     }
 }
