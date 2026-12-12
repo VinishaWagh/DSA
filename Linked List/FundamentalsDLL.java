@@ -221,6 +221,20 @@ public class FundamentalsDLL {
         head.prev = null;
         return head;
     }
+
+    public static ListNode reverseDLL(ListNode head) {
+        if(head == null || head.next == null) return head;
+        ListNode prev = null;
+        ListNode temp = head;
+        while(temp != null){
+            ListNode next = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = next;
+        }
+        head = prev;
+        return head;
+    }
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -277,7 +291,10 @@ public class FundamentalsDLL {
         // insertBeforeGivenNode(node, 5);
         // printList(head);
 
-        ListNode node = deleteHead(head);
+        // ListNode node = deleteHead(head);
+        // printList(node);
+        
+        ListNode node = reverseDLL(head);
         printList(node);
 
     }
