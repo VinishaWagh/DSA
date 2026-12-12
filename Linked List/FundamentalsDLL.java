@@ -155,7 +155,17 @@ public class FundamentalsDLL {
         node.prev = null;
         node.next = null;
         return;
-     }
+    }
+
+    public static ListNode insertBeforeHead(ListNode head, int data) {
+        if(head == null) return new ListNode(data);
+        ListNode node = new ListNode(data);
+        node.next = head;
+        head.prev = node;
+        head = node;
+        return head;
+
+    } 
     public static void main(String args[]) {
         ListNode head = new ListNode(5);
 
@@ -187,9 +197,13 @@ public class FundamentalsDLL {
         // ListNode node = deleteKthElement(head, 2);
         // printList(node);
 
-        ListNode node = head.next.next;
-        deleteGivenNode(node);
-        printList(head);
+        // ListNode node = head.next.next;
+        // deleteGivenNode(node);
+        // printList(head);
+
+        ListNode node = insertBeforeHead(head, 2);
+        printList(node);
+
 
     }
 }
