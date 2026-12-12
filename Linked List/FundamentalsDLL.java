@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import org.w3c.dom.Node;
 
 class ListNode {
@@ -85,7 +89,73 @@ public class FundamentalsDLL {
         }
         System.out.println("null");
     }
+    public static ListNode arrayToDoublyLinkedList(List<Integer> arr) {
+        if(arr.size() == 1) return new ListNode(arr.get(0));
+        if(arr.size() == 0) return null;
+        ListNode temp = new ListNode();
+        ListNode head = temp;
+        for(int num : arr){
+            ListNode node = new ListNode(num);
+            temp.next = node;
+            temp = node;
+        }
+        return head.next;
+    }
 
+    public static ListNode deleteTail(ListNode head) {
+        if(head == null || head.next == null) return null;
+
+        ListNode temp = head;
+        while(temp.next.next != null){
+            temp = temp.next;
+        }
+        ListNode tail = temp;
+        tail.prev = null;
+        temp.next = null;
+        
+
+        return head;
+    }
+
+    public static ListNode deleteKthElement(ListNode head, int k) {
+        if(head == null || head.next == null) return null;
+        ListNode temp = head;
+        if(k == 1){
+            head = temp.next;
+            head.prev = null;
+            return head;
+        }
+        while(temp.next != null && k > 2){
+            temp = temp.next;
+            k--;
+        }
+        ListNode delNode = temp.next;
+        if(delNode.next == null){
+            temp.next = null;
+            delNode.prev = null;
+            return head;
+        }
+        else{
+            temp.next = delNode.next;
+            delNode.next.prev = temp;
+            delNode.prev = null;
+            delNode.next = null;
+        }
+        return head;
+    }
+
+     public static void deleteGivenNode(ListNode node) {
+        if(node.next == null){
+            node.prev.next = null;
+            node.prev = null;
+            return;
+        }
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+        node.prev = null;
+        node.next = null;
+        return;
+     }
     public static void main(String args[]) {
         ListNode head = new ListNode(5);
 
@@ -104,7 +174,22 @@ public class FundamentalsDLL {
         // ListNode node = insertAtPos(head, 2, 6);
         // printList(node);
 
-        ListNode node = delPos(head, 2);
-        printList(node);
+        // ListNode node = delPos(head, 2);
+        // printList(node);
+
+        // List<Integer> arr = new ArrayList<>(Arrays.asList(1, 2, 3, 4));
+        // ListNode node = arrayToDoublyLinkedList(arr);
+        // printList(node);
+
+        // ListNode node = deleteTail(head);
+        // printList(node);
+
+        // ListNode node = deleteKthElement(head, 2);
+        // printList(node);
+
+        ListNode node = head.next.next;
+        deleteGivenNode(node);
+        printList(head);
+
     }
 }
