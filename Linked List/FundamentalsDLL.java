@@ -205,6 +205,15 @@ public class FundamentalsDLL {
         return head;
     }
 
+    public static void insertBeforeGivenNode(ListNode node, int X) {
+        ListNode newNode = new ListNode(X);
+        newNode.prev = node.prev;
+        node.prev.next = newNode;
+        newNode.next = node;
+        node.prev = newNode;
+        return;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -254,9 +263,12 @@ public class FundamentalsDLL {
         // ListNode node = insertBeforeTail(head, 2);
         // printList(node);
 
+        // ListNode node = insertBeforeKthPosition(head, 2, 5);
+        // printList(node);
+
+        ListNode node = head.next.next;
+        insertBeforeGivenNode(node, 5);
         printList(head);
-        ListNode node = insertBeforeKthPosition(head, 2, 5);
-        printList(node);
 
 
     }
