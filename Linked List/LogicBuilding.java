@@ -153,6 +153,53 @@ public class LogicBuilding {
         return head;
     }
 
+    public static ListNode removeNthFromEnd(ListNode head, int n) {
+        if(head == null || head.next == null) return null;
+ 
+        int count = 0;
+        ListNode temp = head;
+ 
+        while(temp != null){
+            temp = temp.next;
+            count++;
+        }
+        temp = head;
+        if(count == n){
+            temp = temp.next;
+            head = temp;
+            return head;
+        }
+        count = count - n;
+        while(temp.next != null && count > 1){
+            temp = temp.next;
+            count--;
+        }
+        ListNode node = temp.next;
+        if(node.next == null){
+            temp.next = null;
+        }
+        else{
+            temp.next = temp.next.next;
+            node.next = null;
+        }
+        return head;
+    }
+
+    public static ListNode reverseList(ListNode head) {
+        ListNode prev = null;
+        ListNode curr = head;
+        ListNode temp = head;
+        while(temp != null){
+            temp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = temp;
+        }
+
+        head = prev;
+        return head;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -166,7 +213,7 @@ public class LogicBuilding {
         head1.next = new ListNode(0);
         head1.next.next = new ListNode(2);
         head1.next.next.next = new ListNode(0);
-        head1.next.next.next = new ListNode(1);
+        head1.next.next.next.next = new ListNode(1);
 
         ListNode head2 = new ListNode(1);
         head2.next = new ListNode(2);
@@ -178,7 +225,13 @@ public class LogicBuilding {
         // ListNode head = oddEvenList(head1);
         // printList(head);
 
-        ListNode head = sortList(head1);
+        // ListNode head = sortList(head1);
+        // printList(head);
+
+        // ListNode head = removeNthFromEnd(head1, 2);
+        // printList(head);
+
+        ListNode head = reverseList(head1);
         printList(head);
 
     }
