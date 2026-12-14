@@ -69,6 +69,20 @@ public class FAQsMedium {
         return slow;
     }
 
+    public static ListNode deleteMiddle(ListNode head) {
+        if(head == null || head.next == null) return null;
+
+        ListNode mid = middleOfLinkedList(head);
+        ListNode temp = head;
+        while(temp.next != mid){
+            temp = temp.next;
+        }
+        temp.next = mid.next;
+        mid.next = null;
+
+        return head;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -89,9 +103,13 @@ public class FAQsMedium {
         // ListNode node = addOne(head);
         // printList(node);
 
+        // printList(head);
+        // ListNode node = middleOfLinkedList(head);
+        // System.out.println(node);
+
         printList(head);
-        ListNode node = middleOfLinkedList(head);
-        System.out.println(node.val);
+        ListNode node = deleteMiddle(head);
+        printList(node);
     }
 
 }
