@@ -57,6 +57,17 @@ public class FAQsMedium {
         return prev;
     }
     
+    public static ListNode middleOfLinkedList(ListNode head) {
+        if(head == null || head.next == null) return head;
+
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
 
     public static void printList(ListNode head) {
         ListNode current = head;
@@ -68,15 +79,19 @@ public class FAQsMedium {
     }
 
     public static void main(String args[]) {
-        ListNode head = new ListNode(9);
+        ListNode head = new ListNode(2);
         head.next = new ListNode(9);
-        head.next.next = new ListNode(9);
-        head.next.next.next = new ListNode(9);
-        head.next.next.next.next = new ListNode(9);
+        head.next.next = new ListNode(1);
+        head.next.next.next = new ListNode(4);
+        head.next.next.next.next = new ListNode(2);
+
+        // printList(head);
+        // ListNode node = addOne(head);
+        // printList(node);
 
         printList(head);
-        ListNode node = addOne(head);
-        printList(node);
+        ListNode node = middleOfLinkedList(head);
+        System.out.println(node.val);
     }
 
 }
