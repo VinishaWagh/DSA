@@ -20,24 +20,25 @@ public class FAQsMedium {
     }
 
     public static ListNode addOne(ListNode head) {
-        if(head == null) return null;
+        if (head == null)
+            return null;
 
         ListNode newHead = reverse(head);
         ListNode newTemp = newHead;
 
         int carry = 1;
-        while(newTemp.next!= null){
+        while (newTemp.next != null) {
             int sum = newTemp.val + carry;
-            newTemp.val = sum%10;
-            carry = sum/10;
+            newTemp.val = sum % 10;
+            carry = sum / 10;
 
             newTemp = newTemp.next;
         }
         int newSum = newTemp.val + carry;
-        newTemp.val = newSum%10;
-        carry = newSum/10;
-                
-        if(carry != 0){
+        newTemp.val = newSum % 10;
+        carry = newSum / 10;
+
+        if (carry != 0) {
             ListNode newNode = new ListNode(carry);
             newTemp.next = newNode;
         }
@@ -45,10 +46,11 @@ public class FAQsMedium {
         head = reverse(newHead);
         return head;
     }
-    public static ListNode reverse(ListNode node){
+
+    public static ListNode reverse(ListNode node) {
         ListNode curr = node;
         ListNode prev = null;
-        while(curr != null){
+        while (curr != null) {
             ListNode next = curr.next;
             curr.next = prev;
             prev = curr;
@@ -56,13 +58,14 @@ public class FAQsMedium {
         }
         return prev;
     }
-    
+
     public static ListNode middleOfLinkedList(ListNode head) {
-        if(head == null || head.next == null) return head;
+        if (head == null || head.next == null)
+            return head;
 
         ListNode slow = head;
         ListNode fast = head;
-        while(fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
@@ -70,11 +73,12 @@ public class FAQsMedium {
     }
 
     public static ListNode deleteMiddle(ListNode head) {
-        if(head == null || head.next == null) return null;
+        if (head == null || head.next == null)
+            return null;
 
         ListNode mid = middleOfLinkedList(head);
         ListNode temp = head;
-        while(temp.next != mid){
+        while (temp.next != mid) {
             temp = temp.next;
         }
         temp.next = mid.next;
@@ -84,19 +88,21 @@ public class FAQsMedium {
     }
 
     public static boolean isPalindrome(ListNode head) {
-        if(head == null) return false;
-        if(head.next == null) return true;
+        if (head == null)
+            return false;
+        if (head.next == null)
+            return true;
         ListNode slow = head;
         ListNode fast = head;
-        while(fast.next != null && fast.next.next != null){
+        while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
         ListNode newHead = reverse(slow);
         ListNode start = head;
         ListNode end = newHead;
-        while(end.next != null){
-            if(start.val != end.val) {
+        while (end.next != null) {
+            if (start.val != end.val) {
                 reverse(newHead);
                 return false;
             }
@@ -107,17 +113,18 @@ public class FAQsMedium {
     }
 
     public static ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        if(headA == null || headB == null) return null;
+        if (headA == null || headB == null)
+            return null;
 
         ListNode temp1 = headA;
         ListNode temp2 = headB;
 
-        while(temp1 != temp2){
+        while (temp1 != temp2) {
 
-            if(temp1 == null){
+            if (temp1 == null) {
                 temp1 = headB;
             }
-            if(temp2 == null){
+            if (temp2 == null) {
                 temp2 = headA;
             }
 
@@ -137,35 +144,38 @@ public class FAQsMedium {
     }
 
     public static boolean hasCycle(ListNode head) {
-        if(head == null || head.next == null) return false;
+        if (head == null || head.next == null)
+            return false;
 
         ListNode slow = head;
         ListNode fast = head;
 
-        while(fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
 
-            if(slow == fast){
+            if (slow == fast) {
                 return true;
             }
         }
 
         return false;
     }
+
     public static ListNode findStartingPoint(ListNode head) {
-        if(head == null || head.next == null) return null;
+        if (head == null || head.next == null)
+            return null;
 
         ListNode slow = head;
         ListNode fast = head;
 
-        while(fast != null && fast.next != null){
+        while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
 
-            if(slow == fast){
+            if (slow == fast) {
                 fast = head;
-                while(slow != fast){
+                while (slow != fast) {
                     slow = slow.next;
                     fast = fast.next;
                 }
@@ -173,6 +183,34 @@ public class FAQsMedium {
             }
         }
         return null;
+    }
+
+    public static int findLengthOfLoop(ListNode head) {
+        if (head == null || head.next == null)
+            return 0;
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                fast = head;
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                int count = 1;
+                while (slow.next != fast) {
+                    slow = slow.next;
+                    count++;
+                }
+                return count;
+            }
+        }
+        return 0;
     }
 
     public static void main(String args[]) {
@@ -211,8 +249,10 @@ public class FAQsMedium {
         // printList(head);
         // System.out.println(hasCycle(head));
 
-        ListNode node = findStartingPoint(head);
-        System.out.println(node.val);
+        // ListNode node = findStartingPoint(head);
+        // System.out.println(node.val);
+
+        System.out.println(findLengthOfLoop(head));
     }
 
 }
