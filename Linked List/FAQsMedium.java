@@ -153,6 +153,27 @@ public class FAQsMedium {
 
         return false;
     }
+    public static ListNode findStartingPoint(ListNode head) {
+        if(head == null || head.next == null) return null;
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if(slow == fast){
+                fast = head;
+                while(slow != fast){
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
+            }
+        }
+        return null;
+    }
 
     public static void main(String args[]) {
         ListNode head = new ListNode(2);
@@ -160,7 +181,7 @@ public class FAQsMedium {
         head.next.next = new ListNode(1);
         head.next.next.next = new ListNode(4);
         head.next.next.next.next = new ListNode(2);
-        // head.next.next.next.next.next = head.next;
+        head.next.next.next.next.next = head.next;
 
         ListNode headB = new ListNode(3);
         headB.next = new ListNode(4);
@@ -187,8 +208,11 @@ public class FAQsMedium {
         // ListNode node = getIntersectionNode(head, headB);
         // System.out.println(node.val);
 
-        printList(head);
-        System.out.println(hasCycle(head));
+        // printList(head);
+        // System.out.println(hasCycle(head));
+
+        ListNode node = findStartingPoint(head);
+        System.out.println(node.val);
     }
 
 }
