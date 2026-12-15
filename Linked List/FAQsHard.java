@@ -20,19 +20,21 @@ public class FAQsHard {
     }
 
     public static ListNode rotateRight(ListNode head, int k) {
-        if(head == null) return null;
-        if(head.next == null || k == 0) return head;
+        if (head == null)
+            return null;
+        if (head.next == null || k == 0)
+            return head;
 
         ListNode temp = head;
         int count = 1;
-        while(temp.next != null){
+        while (temp.next != null) {
             temp = temp.next;
             count++;
         }
-        k = k%count;
-        int idx = count-k;
+        k = k % count;
+        int idx = count - k;
         ListNode newTemp = head;
-        while(newTemp.next != null && idx > 1){
+        while (newTemp.next != null && idx > 1) {
             newTemp = newTemp.next;
             idx--;
         }
@@ -41,7 +43,49 @@ public class FAQsHard {
         newTemp.next = null;
 
         return head;
-    }   
+    }
+
+    public static ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        if (list1 == null && list2 == null)
+            return null;
+
+        ListNode temp1 = list1;
+        ListNode temp2 = list2;
+        ListNode head = new ListNode();
+        ListNode temp = head;
+
+        while (temp1 != null && temp2 != null) {
+            if (temp1.val == temp2.val) {
+                temp.next = new ListNode(temp1.val);
+                temp = temp.next;
+                temp1 = temp1.next;
+                temp.next = new ListNode(temp2.val);
+                temp = temp.next;
+                temp2 = temp2.next;
+            }
+            if (temp1.val < temp2.val) {
+                temp.next = new ListNode(temp1.val);
+                temp1 = temp1.next;
+                temp = temp.next;
+            } else {
+                temp.next = new ListNode(temp2.val);
+                temp2 = temp2.next;
+                temp = temp.next;
+            }
+        }
+        while (temp1 != null) {
+            temp.next = new ListNode(temp1.val);
+            temp1 = temp1.next;
+            temp = temp.next;
+        }
+        while (temp2 != null) {
+            temp.next = new ListNode(temp2.val);
+            temp2 = temp2.next;
+            temp = temp.next;
+        }
+
+        return head.next;
+    }
 
     public static void printList(ListNode head) {
         ListNode current = head;
@@ -53,17 +97,22 @@ public class FAQsHard {
     }
 
     public static void main(String args[]) {
-        ListNode head = new ListNode(2);
-        head.next = new ListNode(9);
-        head.next.next = new ListNode(1);
-        head.next.next.next = new ListNode(4);
-        head.next.next.next.next = new ListNode(2);
+        ListNode head = new ListNode(1);
+        head.next = new ListNode(4);
+        head.next.next = new ListNode(6);
+        head.next.next.next = new ListNode(8);
+        head.next.next.next.next = new ListNode(9);
 
         ListNode headB = new ListNode(3);
         headB.next = new ListNode(4);
         headB.next.next = new ListNode(5);
 
-        ListNode node = rotateRight(head, 2);
+        // ListNode node = rotateRight(head, 2);
+        // printList(node);
+
+        ListNode node = mergeTwoLists(head, headB);
         printList(node);
+
+
     }
 }
