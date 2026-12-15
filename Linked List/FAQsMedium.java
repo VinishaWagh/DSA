@@ -83,6 +83,50 @@ public class FAQsMedium {
         return head;
     }
 
+    public static boolean isPalindrome(ListNode head) {
+        if(head == null) return false;
+        if(head.next == null) return true;
+        ListNode slow = head;
+        ListNode fast = head;
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        ListNode newHead = reverse(slow);
+        ListNode start = head;
+        ListNode end = newHead;
+        while(end.next != null){
+            if(start.val != end.val) {
+                reverse(newHead);
+                return false;
+            }
+            start = start.next;
+            end = end.next;
+        }
+        return true;
+    }
+
+    public static ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        if(headA == null || headB == null) return null;
+
+        ListNode temp1 = headA;
+        ListNode temp2 = headB;
+
+        while(temp1 != temp2){
+
+            if(temp1 == null){
+                temp1 = headB;
+            }
+            if(temp2 == null){
+                temp2 = headA;
+            }
+
+            temp1 = temp1.next;
+            temp2 = temp2.next;
+        }
+        return temp1;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
         while (current != null) {
@@ -99,6 +143,12 @@ public class FAQsMedium {
         head.next.next.next = new ListNode(4);
         head.next.next.next.next = new ListNode(2);
 
+        ListNode headB = new ListNode(3);
+        headB.next = new ListNode(4);
+        headB.next.next = new ListNode(5);
+        headB.next.next.next = head.next.next.next;
+        headB.next.next.next.next = head.next.next.next.next;
+
         // printList(head);
         // ListNode node = addOne(head);
         // printList(node);
@@ -107,9 +157,16 @@ public class FAQsMedium {
         // ListNode node = middleOfLinkedList(head);
         // System.out.println(node);
 
+        // printList(head);
+        // ListNode node = deleteMiddle(head);
+        // printList(node);
+
+        // System.out.println(isPalindrome(head));
+
         printList(head);
-        ListNode node = deleteMiddle(head);
-        printList(node);
+        printList(headB);
+        ListNode node = getIntersectionNode(head, headB);
+        System.out.println(node.val);
     }
 
 }
