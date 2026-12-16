@@ -36,6 +36,50 @@ public class FAQsHard {
             this.random = null;
         }
     }
+    public static ListNode reverseKGroup(ListNode head, int k) {
+        if(head == null) return null;
+        if(head.next == null || k == 1) return head;
+        ListNode temp = head;
+        ListNode prevNode = head;
+        ListNode nextNode = head;
+
+        while(temp != null){
+           ListNode kthNode = getKthNode(temp, k);
+           if(kthNode == null){
+            prevNode.next = temp;
+            break;
+           }
+           nextNode = kthNode.next;
+           kthNode.next = null; 
+           ListNode newHead = reverse(temp);
+           if(temp == head){
+            head = newHead;
+           }
+           else{
+            prevNode.next = newHead;
+           }
+           prevNode = temp;
+           temp = nextNode;
+        }
+        return head;                
+    }
+    public static ListNode getKthNode(ListNode head, int k){
+        while(head != null && k > 1){
+            head = head.next;
+            k--;
+        }
+        return head;
+    }
+    public static ListNode reverse(ListNode head){
+        ListNode prev = null;
+        while(head != null){
+            ListNode next = head.next;
+            head.next = prev;
+            prev = head;
+            head = next;
+        }
+        return prev;
+    }
 
     public static ListNode rotateRight(ListNode head, int k) {
         if (head == null)
@@ -282,13 +326,21 @@ public class FAQsHard {
         }
         System.out.println("null");
     }
+    public static void printList(ListNode head) {
+        ListNode current = head;
+        while (current != null) {
+            System.out.print(current.val + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }
 
     public static void main(String args[]) {
-        // ListNode head = new ListNode(1);
-        // head.next = new ListNode(4);
-        // head.next.next = new ListNode(6);
-        // head.next.next.next = new ListNode(8);
-        // head.next.next.next.next = new ListNode(9);
+        ListNode head = new ListNode(1);
+        head.next = new ListNode(4);
+        head.next.next = new ListNode(6);
+        head.next.next.next = new ListNode(8);
+        head.next.next.next.next = new ListNode(9);
 
         // ListNode headB = new ListNode(3);
         // headB.next = new ListNode(4);
@@ -329,21 +381,24 @@ public class FAQsHard {
         // ListNode node = sortList(head);
         // printList(node);
 
-        Node head = new Node(7);
-        head.next = new Node(13);
-        head.next.next = new Node(11);
-        head.next.next.next = new Node(10);
-        head.next.next.next.next = new Node(1);
+        // Node head = new Node(7);
+        // head.next = new Node(13);
+        // head.next.next = new Node(11);
+        // head.next.next.next = new Node(10);
+        // head.next.next.next.next = new Node(1);
 
-        // Assign random pointers
-        head.random = null;
-        head.next.random = head;
-        head.next.next.random = head.next.next.next.next;
-        head.next.next.next.random = head.next.next;
-        head.next.next.next.next.random = head;
+        // // Assign random pointers
+        // head.random = null;
+        // head.next.random = head;
+        // head.next.next.random = head.next.next.next.next;
+        // head.next.next.next.random = head.next.next;
+        // head.next.next.next.next.random = head;
 
-        Node node = copyRandomList(head);
+        // Node node = copyRandomList(head);
+        // printList(node);
 
+        printList(head);
+        ListNode node = reverseKGroup(head, 2);
         printList(node);
 
     }
