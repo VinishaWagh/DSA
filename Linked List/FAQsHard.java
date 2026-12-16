@@ -327,13 +327,15 @@ public class FAQsHard {
         System.out.println("null");
     }
     public static void printList(ListNode head) {
-        ListNode current = head;
-        while (current != null) {
-            System.out.print(current.val + " -> ");
-            current = current.next;
-        }
-        System.out.println("null");
+    ListNode current = head;
+
+    while (current != null) {
+        System.out.print(current.val + " <-> ");
+        current = current.next;
     }
+
+    System.out.println("null");
+}
 
     public static void main(String args[]) {
         ListNode head = new ListNode(1);

@@ -65,6 +65,33 @@ public class FAQsDLL {
         return head;
     }
 
+    public static ListNode removeDuplicates(ListNode head) {
+        if(head == null || head.next == null) return head;
+        
+        ListNode temp = head.next;
+        while(temp != null){
+            if(temp.prev.val == temp.val){
+                ListNode delNode = temp;
+                if(delNode.next == null){
+                    delNode.prev.next = null;
+                    delNode.prev = null;
+                    return head;
+                }
+                else{
+                    delNode.prev.next = delNode.next;
+                    delNode.next.prev = delNode.prev;
+                    temp = delNode.next;
+                    delNode.next = null;
+                    delNode.prev = null;
+                }
+            }
+            else{
+                temp = temp.next;
+            }
+        }
+        return head;
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
 
@@ -85,14 +112,22 @@ public class FAQsDLL {
         head.next.next = new ListNode(5);
         head.next.next.prev = head.next;
 
-        // head.next.next.next = new ListNode(1);
-        // head.next.next.next.prev = head.next.next;
+        head.next.next.next = new ListNode(1);
+        head.next.next.next.prev = head.next.next;
 
-        // head.next.next.next.next = new ListNode(4);
-        // head.next.next.next.next.prev = head.next.next.next;
+        head.next.next.next.next = new ListNode(4);
+        head.next.next.next.next.prev = head.next.next.next;
+
+        // printList(head);
+        // ListNode node = deleteAllOccurrences(head, 5);
+        // printList(node);
+
+        // printList(head);
+        // ListNode node = deleteAllOccurrences(head, 5);
+        // printList(node);
 
         printList(head);
-        ListNode node = deleteAllOccurrences(head, 5);
+        ListNode node = removeDuplicates(head);
         printList(node);
     }
 }
