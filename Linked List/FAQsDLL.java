@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class FAQsDLL {
     static class ListNode {
         int val;
@@ -92,6 +95,38 @@ public class FAQsDLL {
         return head;
     }
 
+    public static List<List<Integer>> findPairsWithGivenSum(ListNode head, int target) {
+        if(head == null || head.next == null) return new ArrayList<>();
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        ListNode end = head;
+        while(end.next != null){
+            end = end.next;
+        }
+        ListNode start = head;
+
+        while(start != end){
+            if(start.val + end.val == target){
+                List<Integer> list = new ArrayList<>();
+                list.add(start.val);
+                list.add(end.val);
+                result.add(list);
+
+                start = start.next;
+                end = end.prev;
+            }
+            else if(start.val + end.val < target){
+                start = start.next;
+            }
+            else{
+                end = end.prev;
+            }
+        }
+        return result;      
+
+    }
+
     public static void printList(ListNode head) {
         ListNode current = head;
 
@@ -106,16 +141,16 @@ public class FAQsDLL {
     public static void main(String args[]){
         ListNode head = new ListNode(5);
 
-        head.next = new ListNode(5);
+        head.next = new ListNode(1);
         head.next.prev = head;
 
-        head.next.next = new ListNode(5);
+        head.next.next = new ListNode(2);
         head.next.next.prev = head.next;
 
-        head.next.next.next = new ListNode(1);
+        head.next.next.next = new ListNode(4);
         head.next.next.next.prev = head.next.next;
 
-        head.next.next.next.next = new ListNode(4);
+        head.next.next.next.next = new ListNode(5);
         head.next.next.next.next.prev = head.next.next.next;
 
         // printList(head);
@@ -126,8 +161,11 @@ public class FAQsDLL {
         // ListNode node = deleteAllOccurrences(head, 5);
         // printList(node);
 
-        printList(head);
-        ListNode node = removeDuplicates(head);
-        printList(node);
+        // printList(head);
+        // ListNode node = removeDuplicates(head);
+        // printList(node);
+
+        List<List<Integer>> result = findPairsWithGivenSum(head, 7);
+        System.out.println(result);
     }
 }
