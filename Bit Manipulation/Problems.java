@@ -31,13 +31,43 @@ public class Problems {
         }
         return number;
     }
+
+    public static int[] singleNumberIII(int[] nums) { 
+        int xor = 0;
+        for(int num : nums){
+            xor ^= num;
+        }
+        int bitNo = 0;
+        while((xor & (1 << bitNo)) == 0){
+            bitNo++;
+        }
+
+        int zeroes = 0;
+        int ones = 0;
+        for(int num : nums){
+            if((num & (1 << bitNo)) == 0){
+                zeroes ^= num;
+            }
+            else{
+                ones ^= num;
+            }
+        }
+        return new int[]{zeroes, ones};
+    }
     public static void main(String args[]){
         // System.out.println(minBitsFlip(10, 7));
 
         // int nums[] = {2, 2, 3, 4, 4 ,5 , 5, 1, 8, 9, 1, 8, 9};
         // System.out.println(singleNumber(nums));
 
-        int nums[] = {2, 2, 2, 4, 5, 5, 5, 1, 9, 1, 1, 9, 9};
-        System.out.println(singleNumberII(nums));
+        // int nums[] = {2, 2, 2, 4, 5, 5, 5, 1, 9, 1, 1, 9, 9};
+        // System.out.println(singleNumberII(nums));
+
+        int nums[] = {2, 2, 4, 5, 5, 1, 9, 1};
+        int ans[] = singleNumberIII(nums);
+        for(int n : ans){
+            System.out.print(n + " ");
+        }
+        
     }
 }
