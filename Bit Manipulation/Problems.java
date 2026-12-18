@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Problems {
     public static int minBitsFlip(int start, int goal) {
         int xor = start ^ goal;
@@ -78,6 +81,22 @@ public class Problems {
 
         return (flag) ? (int) (-1*ans) : (int) (ans);
     }
+
+    public static List<List<Integer>> powerSet(int[] nums) {
+        int n = nums.length;
+        List<List<Integer>> result = new ArrayList<>();
+
+        for(int i = 0; i < (1 << n); i++){
+            List<Integer> list = new ArrayList<>();
+            for(int j = n-1; j >= 0; j--){
+                if((i & (1 << j)) != 0){
+                    list.add(nums[j]);
+                } 
+            }
+            result.add(list);
+        }
+        return result;
+    }
     public static void main(String args[]){
         // System.out.println(minBitsFlip(10, 7));
 
@@ -93,7 +112,11 @@ public class Problems {
         //     System.out.print(n + " ");
         // }
 
-        System.out.println(divide(10, 3));
+        // System.out.println(divide(10, 3));
+
+        int nums[] = {1, 2, 3};
+        List<List<Integer>> result = powerSet(nums);
+        System.out.println(result);
         
     }
 }
