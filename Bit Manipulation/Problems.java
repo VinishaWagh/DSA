@@ -97,6 +97,18 @@ public class Problems {
         }
         return result;
     }
+
+    public static int findRangeXOR(int l, int r) {
+        int leftXor = solve(l-1);
+        int rightXor = solve(r);
+        return leftXor ^ rightXor;
+    }
+    public static int solve(int num){
+        if(num%4 == 0) return num;
+        if(num%4 == 1) return 1;
+        if(num%4 == 2) return num+1;
+        else return 0;
+    }
     public static void main(String args[]){
         // System.out.println(minBitsFlip(10, 7));
 
@@ -114,9 +126,11 @@ public class Problems {
 
         // System.out.println(divide(10, 3));
 
-        int nums[] = {1, 2, 3};
-        List<List<Integer>> result = powerSet(nums);
-        System.out.println(result);
+        // int nums[] = {1, 2, 3};
+        // List<List<Integer>> result = powerSet(nums);
+        // System.out.println(result);
+
+        System.out.println(findRangeXOR(3, 5));
         
     }
 }
