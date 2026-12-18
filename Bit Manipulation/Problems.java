@@ -54,6 +54,30 @@ public class Problems {
         }
         return new int[]{zeroes, ones};
     }
+
+    public static int divide(int dividend, int divisor) {
+        if(dividend == divisor) return 1;
+        boolean flag = ((divisor < 0 && dividend >= 0) || (divisor > 0 && dividend <= 0));
+
+        long newDivisor = Math.abs((long) divisor);
+        long newDividend = Math.abs((long) dividend);
+
+        long ans = 0;
+        while(newDividend >= newDivisor){
+            int count = 0;
+            while(newDividend > (newDivisor<<count+1)){
+                count++;
+            }
+
+            newDividend -= (newDivisor<<count);
+            ans += (1L << count);
+        }
+        if(ans > Integer.MAX_VALUE){
+            return (flag) ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+        }
+
+        return (flag) ? (int) (-1*ans) : (int) (ans);
+    }
     public static void main(String args[]){
         // System.out.println(minBitsFlip(10, 7));
 
@@ -63,11 +87,13 @@ public class Problems {
         // int nums[] = {2, 2, 2, 4, 5, 5, 5, 1, 9, 1, 1, 9, 9};
         // System.out.println(singleNumberII(nums));
 
-        int nums[] = {2, 2, 4, 5, 5, 1, 9, 1};
-        int ans[] = singleNumberIII(nums);
-        for(int n : ans){
-            System.out.print(n + " ");
-        }
+        // int nums[] = {2, 2, 4, 5, 5, 1, 9, 1};
+        // int ans[] = singleNumberIII(nums);
+        // for(int n : ans){
+        //     System.out.print(n + " ");
+        // }
+
+        System.out.println(divide(10, 3));
         
     }
 }
