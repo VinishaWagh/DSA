@@ -87,6 +87,15 @@ public class Easy {
         }
         return maxValue;
     }
+
+    public static boolean canJump(int[] nums) {
+        int farthest = 0;
+        for(int i = 0; i < nums.length; i++){
+            if(i > farthest) return false;
+            farthest = Math.max(farthest, nums[i]+i);
+        }
+        return (farthest >= nums.length-1);
+    }
     public static void main(String args[]){
         // int Student[] = {1, 2};
         // int Cookie[] = {1, 2, 3};
@@ -95,10 +104,13 @@ public class Easy {
         // int bills[] = {5,5,5,5,20,20,5,5,5};
         // System.out.println(lemonadeChange(bills));
 
-        int val[] = {60,100,120};
-        int wt[] = {10,20,30};
-        int capacity = 50;
-        System.out.println(fractionalKnapsack(val, wt, capacity));
+        // int val[] = {60,100,120};
+        // int wt[] = {10,20,30};
+        // int capacity = 50;
+        // System.out.println(fractionalKnapsack(val, wt, capacity));
+
+        int nums[] = {2, 3, 1, 1, 4};
+        System.out.println(canJump(nums));
 
     }
 }
