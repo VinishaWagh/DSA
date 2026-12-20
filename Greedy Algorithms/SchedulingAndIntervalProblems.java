@@ -62,6 +62,26 @@ public class SchedulingAndIntervalProblems {
         return count;
     }
 
+    public static int MaximumNonOverlappingIntervals(int[][] intervals) {
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));
+
+        int minimumCount = 0;
+        int i = 1;
+        int endTime = intervals[0][1];
+        while(i < intervals.length){
+            if(endTime > intervals[i][0]){
+                minimumCount++;
+                i++;
+            }
+            else{
+                endTime = intervals[i][1];
+                i++;
+            }
+        }
+        return minimumCount;
+
+    }
+
     public static void main(String args[]) {
         // int bt[] = {4, 1, 3, 7, 2}; //{2, 3, 4, 7}
         // System.out.println(solve(bt));
@@ -71,9 +91,13 @@ public class SchedulingAndIntervalProblems {
         // for (int n : ans)
         //     System.out.print(n + " ");
 
-        int Start[] = {1, 3, 0, 5, 8, 5};
-        int End[] = {2, 4, 6, 7, 9, 9};
-        System.out.println(maxMeetings(Start, End));
+        // int Start[] = {1, 3, 0, 5, 8, 5};
+        // int End[] = {2, 4, 6, 7, 9, 9};
+        // System.out.println(maxMeetings(Start, End));
+
+
+        int[][] Intervals = {{1, 2} , {2, 3} , {3, 4} ,{1, 3}};
+        System.out.println(MaximumNonOverlappingIntervals(Intervals));
 
     }
 }
