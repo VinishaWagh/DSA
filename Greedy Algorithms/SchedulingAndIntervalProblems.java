@@ -20,7 +20,6 @@ public class SchedulingAndIntervalProblems {
         int jobs = 0;
 
         Arrays.sort(Jobs, (a, b) -> Integer.compare(b[2], a[2]));
-        // print(Jobs);
 
         for (int i = 0; i < Jobs.length; i++) {
             maxDeadline = Math.max(maxDeadline, Jobs[i][1]);
@@ -42,22 +41,39 @@ public class SchedulingAndIntervalProblems {
         return new int[] { jobs, totalProfit };
     }
 
-    public static void print(int nums[][]) {
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(nums[i][j] + " ");
-            }
-            System.out.println();
+    public static int maxMeetings(int[] start, int[] end) {
+        int meetings[][] = new int[start.length][2];
+
+        for(int i = 0; i < meetings.length; i++){
+            meetings[i][0] = start[i];
+            meetings[i][1] = end[i];
         }
+
+        int count = 1;
+        Arrays.sort(meetings, (a, b) -> Integer.compare(a[1], b[1]));
+
+        int endTime = meetings[0][1];
+        for(int i = 1; i < meetings.length; i++){
+            if(endTime < meetings[i][0]){
+                count++;
+                endTime = meetings[i][1];
+            }
+        }
+        return count;
     }
 
     public static void main(String args[]) {
         // int bt[] = {4, 1, 3, 7, 2}; //{2, 3, 4, 7}
         // System.out.println(solve(bt));
 
-        int Jobs[][] = { { 1, 1, 100 }, { 2, 2, 200 }, { 3, 3, 300 }, { 4, 4, 400 } };
-        int ans[] = JobScheduling(Jobs);
-        for (int n : ans)
-            System.out.print(n + " ");
+        // int Jobs[][] = { { 1, 1, 100 }, { 2, 2, 200 }, { 3, 3, 300 }, { 4, 4, 400 } };
+        // int ans[] = JobScheduling(Jobs);
+        // for (int n : ans)
+        //     System.out.print(n + " ");
+
+        int Start[] = {1, 3, 0, 5, 8, 5};
+        int End[] = {2, 4, 6, 7, 9, 9};
+        System.out.println(maxMeetings(Start, End));
+
     }
 }
