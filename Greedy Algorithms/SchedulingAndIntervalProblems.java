@@ -109,6 +109,40 @@ public class SchedulingAndIntervalProblems {
         return result;
     }
 
+    public static int[][] insertNewInterval(int[][] Intervals, int[] newInterval) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        int i = 0;
+        while((i < Intervals.length) && (Intervals[i][1] < newInterval[0])){
+            result.add(new ArrayList<>(Arrays.asList(Intervals[i][0], Intervals[i][1])));
+            i++;
+        }
+
+        int start = newInterval[0];
+        int end = newInterval[1];
+
+        while(i < Intervals.length && end >= Intervals[i][0]){
+            start = Math.min(start, Intervals[i][0]);
+            end = Math.max(end, Intervals[i][1]);
+            i++;
+        }
+        result.add(new ArrayList<>(Arrays.asList(start, end)));
+
+        while(i < Intervals.length){
+            start = Intervals[i][0];
+            end = Intervals[i][1];
+            result.add(new ArrayList<>(Arrays.asList(start,end)));
+            i++;
+        }
+
+        int ans[][] = new int[result.size()][2];
+        for(int j = 0; j < ans.length; j++){
+            ans[j][0] = result.get(j).get(0);
+            ans[j][1] = result.get(j).get(1);
+        }
+        return ans;
+    }
+
     public static void main(String args[]) {
         // int bt[] = {4, 1, 3, 7, 2}; //{2, 3, 4, 7}
         // System.out.println(solve(bt));
@@ -126,13 +160,24 @@ public class SchedulingAndIntervalProblems {
         // int[][] Intervals = {{1, 2} , {2, 3} , {3, 4} ,{1, 3}};
         // System.out.println(MaximumNonOverlappingIntervals(Intervals));
 
-        List<List<Integer>> intervals = new ArrayList<>(Arrays.asList(
-                new ArrayList<>(Arrays.asList(1, 3)),
-                new ArrayList<>(Arrays.asList(2, 6)),
-                new ArrayList<>(Arrays.asList(8, 10)),
-                new ArrayList<>(Arrays.asList(15, 18))));
-        List<List<Integer>> list = merge(intervals);
-        System.out.println(list);
+        // List<List<Integer>> intervals = new ArrayList<>(Arrays.asList(
+        //         new ArrayList<>(Arrays.asList(1, 3)),
+        //         new ArrayList<>(Arrays.asList(2, 6)),
+        //         new ArrayList<>(Arrays.asList(8, 10)),
+        //         new ArrayList<>(Arrays.asList(15, 18))));
+        // List<List<Integer>> list = merge(intervals);
+        // System.out.println(list);
+
+
+        int[][] Intervals = { {1, 3} , {6, 9} };
+        int[] newInterval = {2, 5};
+        int ans[][] = insertNewInterval(Intervals, newInterval);
+        for(int i = 0; i < ans.length; i++){
+            for(int j = 0; j < 2; j++){
+                System.out.print(ans[i][j] + " ");
+            }
+            System.out.println();
+        }
 
     }
 }
