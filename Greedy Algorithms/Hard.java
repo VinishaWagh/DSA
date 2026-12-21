@@ -25,8 +25,25 @@ public class Hard {
         }
         return (low == 0);
     }
+
+    public static int jump(int[] nums) {
+        if(nums.length == 1) return 0;
+        return solve(nums, 0, 0);
+    }
+    public static int solve(int nums[], int idx, int jumps){
+        if(idx >= nums.length-1) return jumps;
+
+        int mini = Integer.MAX_VALUE;
+        for(int i = 1; i <= nums[idx]; i++){
+            mini = Math.min(mini, solve(nums, idx+i, jumps+1));
+        }
+        return mini;
+    }
     public static void main(String args[]){
-        String s = "(*))"; 
-        System.out.println(isValid(s));
+        // String s = "(*))"; 
+        // System.out.println(isValid(s));
+
+        int nums[] = {2,3,1,1,4};
+        System.out.println(jump(nums));
     }
 }
