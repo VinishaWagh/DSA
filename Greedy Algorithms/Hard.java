@@ -39,11 +39,20 @@ public class Hard {
         }
         return mini;
     }
+
+    public static int jumpII(int[] nums) {
+        int left = 0;
+        int right = 0;
+        int 
+        
+    }
     public static void main(String args[]){
         // String s = "(*))"; 
         // System.out.println(isValid(s));
 
         int nums[] = {2,3,1,1,4};
-        System.out.println(jump(nums));
+        // System.out.println(jump(nums));
+
+        System.out.println(jumpII(nums));
     }
 }

@@ -1,18 +1,21 @@
 import java.util.*;
 public class FAQs{
     public static int longestConsecutive(int[] nums) {
-        Set<Integer> set = new HashSet<>();
+        int ans = 0;
         int count = 0;
         Arrays.sort(nums);
-        for(int num : nums){
-            set.add(num);
-        }
-        for(int i = 0; i < set.size(); i++){
-            if(set.contains(i)){
+        System.out.println();
+        for(int i = 0; i < nums.length-1; i++){
+            if(nums[i] == nums[i+1]) continue;
+            if(nums[i]+1 == nums[i+1]){
                 count++;
             }
+            else{
+                count = 0;
+            }
+            ans = Math.max(ans, count);
         }
-        return count;
+        return ans+1;
     }
     public static int longestSubarray(int[] nums, int k) {
        //Brute Force (will take O(n^2) minimum)
