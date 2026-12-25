@@ -82,6 +82,30 @@ public class LongestAndSmallestWindowProblems {
         return maxLen;
     }
 
+    public static int kDistinctChar(String s, int k) {
+        Map<Character, Integer> map = new HashMap<>();
+        int left = 0;
+        int right = 0;
+        int maxLen = 0;
+        while(right < s.length()){
+            char ch = s.charAt(right);
+            map.put(ch, map.getOrDefault(ch, 0)+1);
+
+            while(map.size() > k){
+                if(left < s.length() && map.get(s.charAt(left)) > 0){
+                    map.put(s.charAt(left), map.get(s.charAt(left))-1);
+                }
+                if(map.get(s.charAt(left)) == 0){
+                    map.remove(s.charAt(left));
+                }
+                left++;
+            }
+            maxLen = Math.max(maxLen, right-left+1);
+            right++;
+        }
+        if(map.size() < k) return -1;
+        return maxLen;
+    }
     public static void main(String args[]) {
         // String S = "abcddabac";
         // System.out.println(longestNonRepeatingSubstring(S));
@@ -89,8 +113,12 @@ public class LongestAndSmallestWindowProblems {
         // int fruits[] = {1, 2, 3, 2, 2};
         // System.out.println(totalFruits(fruits));
 
-        int nums[] = {0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1};
-        int k = 3;
-        System.out.println(longestOnes(nums, k));
+        // int nums[] = {0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1};
+        // int k = 3;
+        // System.out.println(longestOnes(nums, k));
+
+        String s = "aababbcaacc";
+        int k = 2;
+        System.out.println(kDistinctChar(s, k));
     }
 }
