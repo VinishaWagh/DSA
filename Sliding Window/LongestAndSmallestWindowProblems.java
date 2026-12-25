@@ -106,6 +106,33 @@ public class LongestAndSmallestWindowProblems {
         if(map.size() < k) return -1;
         return maxLen;
     }
+
+    public static int characterReplacement(String s, int k) {
+        int left =  0;
+        int right = 0;
+        int hash[] = new int[26];
+        int maxLen = 0;
+        int changes = 0;
+        int maxFreq = 0;
+
+        while(right < s.length()){
+            int idx = s.charAt(right)-'A';
+            hash[idx]++;
+            maxFreq = Math.max(maxFreq, hash[idx]);
+            changes = (right-left+1) - maxFreq;
+            if(changes > k){
+                hash[s.charAt(left)-'A']--;
+                maxFreq = 0;
+                left++;
+                changes--;
+            }
+            if(changes <= k){
+                maxLen = Math.max(maxLen, right-left+1);
+            }
+            right++;
+        }
+        return maxLen;
+    }
     public static void main(String args[]) {
         // String S = "abcddabac";
         // System.out.println(longestNonRepeatingSubstring(S));
@@ -117,8 +144,12 @@ public class LongestAndSmallestWindowProblems {
         // int k = 3;
         // System.out.println(longestOnes(nums, k));
 
-        String s = "aababbcaacc";
+        // String s = "aababbcaacc";
+        // int k = 2;
+        // System.out.println(kDistinctChar(s, k));
+
+        String s = "BAABAABBBAAA";
         int k = 2;
-        System.out.println(kDistinctChar(s, k));
+        System.out.println(characterReplacement(s, k));
     }
 }
