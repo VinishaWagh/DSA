@@ -35,8 +35,33 @@ public class LongestAndSmallestWindowProblems {
         }
         return maxLen;
     }
+    public static int totalFruits(int[] fruits) {
+       int left = 0;
+       int right = 0;
+       int count = 0;
+       Map<Integer, Integer> map = new HashMap<>();
+       while(right < fruits.length){
+            map.put(fruits[right], map.getOrDefault(fruits[right], 0)+1);
+
+            while(map.size() > 2){
+                if(left < fruits.length && map.get(fruits[left]) > 0){
+                    map.put(fruits[left], map.get(fruits[left])-1);
+                    if(map.get(fruits[left]) == 0){
+                        map.remove(fruits[left]);
+                    }
+                    left++;
+                }                
+            }
+            count = Math.max(count, right-left+1);
+            right++;
+       }
+       return count;
+    }
     public static void main(String args[]){
-        String S = "abcddabac";
-        System.out.println(longestNonRepeatingSubstring(S));
+        // String S = "abcddabac";
+        // System.out.println(longestNonRepeatingSubstring(S));
+
+        int fruits[] = {1, 2, 3, 2, 2};
+        System.out.println(totalFruits(fruits));
     }
 }
