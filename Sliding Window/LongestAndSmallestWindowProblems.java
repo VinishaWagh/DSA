@@ -171,6 +171,43 @@ public class LongestAndSmallestWindowProblems {
         return (minLen == Integer.MAX_VALUE) ? "" : s.substring(startIdx, startIdx + minLen);
     }
 
+    public static String minWindowSub(String s1, String s2) {
+        int right = 0;
+        int startIdx = 0;
+        int minLen = Integer.MAX_VALUE;
+        while (right < s1.length()) {
+            int ptr = 0;
+            while (right < s1.length()) {
+                if (s1.charAt(right) == s2.charAt(ptr)) {
+                    ptr++;
+                }
+                if (ptr == s2.length())
+                    break;
+                right++;
+            }
+
+            if (ptr < s2.length()) {
+                break;
+            }
+            int end = right;
+            while (ptr > 0) {
+                if (s1.charAt(right) == s2.charAt(ptr - 1)) {
+                    ptr--;
+                    if (ptr == 0)
+                    break;
+                }
+                
+                right--;
+            }
+            if (minLen > (end - right + 1)) {
+                startIdx = right;
+                minLen = end - right + 1;
+            }
+            right++;
+        }
+        return (minLen == Integer.MAX_VALUE) ? "" : s1.substring(startIdx, startIdx + minLen);
+    }
+
     public static void main(String args[]) {
         // String S = "abcddabac";
         // System.out.println(longestNonRepeatingSubstring(S));
@@ -190,8 +227,12 @@ public class LongestAndSmallestWindowProblems {
         // int k = 2;
         // System.out.println(characterReplacement(s, k));
 
-        String s = "ADOBECODEBANC";
-        String t = "ABC";
-        System.out.println(minWindow(s, t));
+        // String s = "ADOBECODEBANC";
+        // String t = "ABC";
+        // System.out.println(minWindow(s, t));
+
+        String s1 = "fhhjkeejkdjjs";
+        String s2 = "jkj";
+        System.out.println(minWindowSub(s1, s2));
     }
 }
