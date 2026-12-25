@@ -2,66 +2,95 @@ import java.util.*;
 
 public class LongestAndSmallestWindowProblems {
     public static int longestNonRepeatingSubstring(String s) {
-        //Brute Force O(n^2) O(n)
+        // Brute Force O(n^2) O(n)
         // Set<Character> map = new HashSet<>();
         // int maxLen = 0;
         // for(int i = 0; i < s.length(); i++){
-        //     for(int j = i; j < s.length(); j++){
-        //         char curr = s.charAt(j);
-        //         if(map.contains(curr)){
-        //             maxLen = Math.max(maxLen, j-i);
-        //             break;
-        //         }
-        //         map.add(curr);
-        //     }
+        // for(int j = i; j < s.length(); j++){
+        // char curr = s.charAt(j);
+        // if(map.contains(curr)){
+        // maxLen = Math.max(maxLen, j-i);
+        // break;
+        // }
+        // map.add(curr);
+        // }
         // }
         // return maxLen;
 
-        //Optimal Appraoch
+        // Optimal Appraoch
         int left = 0, right = 0;
         Set<Character> set = new HashSet<>();
         int maxLen = 0;
-        while(right < s.length()){
+        while (right < s.length()) {
             char curr = s.charAt(right);
-            while(set.contains(curr)){
-                if(left < s.length() && s.charAt(left) == curr){
+            while (set.contains(curr)) {
+                if (left < s.length() && s.charAt(left) == curr) {
                     set.remove(curr);
                 }
                 left++;
             }
             set.add(curr);
-            maxLen = Math.max(maxLen, right-left+1);
+            maxLen = Math.max(maxLen, right - left + 1);
             right++;
         }
         return maxLen;
     }
-    public static int totalFruits(int[] fruits) {
-       int left = 0;
-       int right = 0;
-       int count = 0;
-       Map<Integer, Integer> map = new HashMap<>();
-       while(right < fruits.length){
-            map.put(fruits[right], map.getOrDefault(fruits[right], 0)+1);
 
-            while(map.size() > 2){
-                if(left < fruits.length && map.get(fruits[left]) > 0){
-                    map.put(fruits[left], map.get(fruits[left])-1);
-                    if(map.get(fruits[left]) == 0){
+    public static int totalFruits(int[] fruits) {
+        int left = 0;
+        int right = 0;
+        int count = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        while (right < fruits.length) {
+            map.put(fruits[right], map.getOrDefault(fruits[right], 0) + 1);
+
+            while (map.size() > 2) {
+                if (left < fruits.length && map.get(fruits[left]) > 0) {
+                    map.put(fruits[left], map.get(fruits[left]) - 1);
+                    if (map.get(fruits[left]) == 0) {
                         map.remove(fruits[left]);
                     }
                     left++;
-                }                
+                }
             }
-            count = Math.max(count, right-left+1);
+            count = Math.max(count, right - left + 1);
             right++;
-       }
-       return count;
+        }
+        return count;
     }
-    public static void main(String args[]){
+
+    public static int longestOnes(int[] nums, int k) {
+        int left = 0;
+        int right = 0;
+        int count = 0;
+        int maxLen = 0;
+
+        while (right < nums.length) {
+            if (nums[right] == 0) {
+                count++;
+            }
+
+            while (left < nums.length && count > k) {
+                if (nums[left] == 0) {
+                    count--;
+                }
+                left++;
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+            right++;
+        }
+        return maxLen;
+    }
+
+    public static void main(String args[]) {
         // String S = "abcddabac";
         // System.out.println(longestNonRepeatingSubstring(S));
 
-        int fruits[] = {1, 2, 3, 2, 2};
-        System.out.println(totalFruits(fruits));
+        // int fruits[] = {1, 2, 3, 2, 2};
+        // System.out.println(totalFruits(fruits));
+
+        int nums[] = {0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1};
+        int k = 3;
+        System.out.println(longestOnes(nums, k));
     }
 }
