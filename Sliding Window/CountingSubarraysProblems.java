@@ -19,8 +19,35 @@ public class CountingSubarraysProblems {
         }
         return count;
     }
+
+    public static int numSubarraysWithSum(int[] nums, int goal) {
+        return solve(nums, goal) - solve(nums, goal-1);
+    }
+    public static int solve(int nums[], int goal){
+        if(goal < 0) return 0;
+
+        int left = 0;
+        int right = 0;
+        int count = 0;
+        int sum = 0;
+        while(right < nums.length){
+            sum += nums[right];
+            while(sum > goal){
+                sum -= nums[left];
+                left++;
+            }
+            count += right-left+1;
+            right++;
+        }
+        return count;        
+    }
+
     public static void main(String args[]){
-        String s = "abcba";
-        System.out.println(numberOfSubstrings(s));
+        // String s = "abcba";
+        // System.out.println(numberOfSubstrings(s));
+
+        int nums[] = {1, 1, 0, 1, 0, 0, 1};
+        int goal = 3;
+        System.out.println(numSubarraysWithSum(nums, goal));
     }
 }
